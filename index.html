@@ -78,7 +78,7 @@
     background:var(--panel-2);border:1px solid var(--line);
     display:flex;align-items:center;justify-content:center;color:var(--muted-2);font-size:14px}
 
-  .trust{margin:36px 0;padding:48px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  .trust{margin:36px 0 0;padding:48px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
     text-align:center;
     background:radial-gradient(ellipse 60% 120% at 50% 0%, rgba(224,145,58,.08), transparent 70%)}
   .trust .badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;
@@ -89,7 +89,29 @@
   .trust a.more{display:inline-block;margin-top:18px;color:var(--accent);font-weight:600;font-size:15px}
   .trust a.more:hover{text-decoration:underline}
 
-  .final{text-align:center;padding:84px 0 92px}
+  .pricing{padding:72px 0 8px;text-align:center}
+  .pricing .badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--accent);border:1px solid var(--line);
+    border-radius:999px;padding:6px 14px;margin-bottom:18px}
+  .pricing h2{font-size:38px;font-weight:600;letter-spacing:-.02em}
+  .tiers{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:660px;
+    margin:40px auto 0;text-align:left}
+  .tier{background:var(--panel);border:1px solid var(--line);border-radius:20px;
+    padding:30px 28px;display:flex;flex-direction:column}
+  .tier-pro{border-color:var(--accent);
+    background:linear-gradient(180deg, rgba(224,145,58,.10), transparent 60%), var(--panel)}
+  .tier-name{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-bottom:4px}
+  .tier-pro .tier-name{color:var(--accent-soft)}
+  .tier-sub{font-size:14px;color:var(--muted-2);margin-bottom:20px}
+  .tier ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .tier li{position:relative;padding-left:26px;font-size:16px;color:var(--muted);line-height:1.4}
+  .tier li::before{content:"";position:absolute;left:0;top:7px;width:15px;height:9px;
+    border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);
+    transform:rotate(-45deg)}
+  .one-time{margin-top:30px;font-size:17px;font-weight:600;color:var(--accent-soft)}
+  .one-time span{color:var(--muted-2);font-weight:400}
+
+  .final{text-align:center;padding:76px 0 92px}
   .final h2{font-size:46px;font-weight:600;letter-spacing:-.025em;line-height:1.08}
   .final p{margin-top:16px;font-size:19px;color:var(--muted)}
   .final .cta-row{justify-content:center;margin-top:34px}
@@ -109,6 +131,8 @@
     .feat:nth-child(even) .feat-media{order:0}
     .feat h2{font-size:28px}
     .trust h2{font-size:30px}
+    .pricing h2{font-size:30px}
+    .tiers{grid-template-columns:1fr;gap:16px;max-width:400px}
     .final h2{font-size:34px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -132,7 +156,7 @@
       <span class="eyebrow">macOS Menu Bar App</span>
       <h1>Make typing<br><span class="o">feel good.</span></h1>
       <p class="sub">Real mechanical keyboard sounds, instruments, and morphing tones, right in your menu bar.</p>
-      <div class="cta-row">
+      <div class="cta-row" id="download">
         <a class="mas-btn" href="https://apps.apple.com/app/id6784605298" target="_blank" rel="noopener" aria-label="Download on the Mac App Store">
           <svg viewBox="0 0 16 19" fill="currentColor" aria-hidden="true"><path d="M13.1 14.6c-.2.6-.5 1.1-.9 1.6-.5.7-.9 1.2-1.3 1.5-.5.4-1.1.6-1.7.6-.4 0-1-.1-1.6-.4-.6-.2-1.2-.4-1.7-.4-.5 0-1.1.1-1.7.4-.6.3-1.1.4-1.5.4-.6 0-1.2-.2-1.7-.6-.4-.3-.9-.8-1.3-1.6C.5 15 .1 13.9.1 12.8c0-1.2.3-2.2.8-3 .4-.7.9-1.2 1.6-1.6.6-.4 1.3-.6 2-.6.4 0 1 .2 1.7.4.7.3 1.1.4 1.3.4.1 0 .6-.2 1.5-.5.8-.3 1.5-.4 2-.4 1.5.1 2.6.7 3.4 1.7-1.3.8-2 2-2 3.4 0 1.1.4 2.1 1.2 2.8.4.4.8.6 1.2.8-.1.3-.2.5-.3.8zM10.3 0c0 .9-.3 1.7-1 2.5-.7.9-1.6 1.4-2.6 1.3 0-.1 0-.2 0-.3 0-.8.4-1.7 1-2.4.3-.4.7-.7 1.3-.9.5-.2 1-.3 1.3-.2 0 .1 0 .2 0 .3z"/></svg>
           Download on the Mac App Store
@@ -191,6 +215,35 @@
     <h2>Zero data. Ever.</h2>
     <p>Keycomb collects nothing. No analytics, no accounts, no tracking, no cloud. Everything runs locally on your Mac, and your typing never leaves your device.</p>
     <a class="more" href="./privacy.html">Read the privacy policy ›</a>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="wrap">
+    <span class="badge">Free &amp; Pro</span>
+    <h2>Start free. Go Pro once.</h2>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-name">Free</div>
+        <div class="tier-sub">Everything you need to start</div>
+        <ul>
+          <li>6 mechanical switches</li>
+          <li>2 character sounds</li>
+          <li>Piano instrument</li>
+        </ul>
+      </div>
+      <div class="tier tier-pro">
+        <div class="tier-name">Keycomb Pro</div>
+        <div class="tier-sub">Unlock the full library</div>
+        <ul>
+          <li>Every mechanical switch</li>
+          <li>All character sounds</li>
+          <li>All instruments</li>
+          <li>Sound morphing</li>
+        </ul>
+      </div>
+    </div>
+    <p class="one-time">One-time purchase. <span>No subscription.</span></p>
   </div>
 </section>
 
